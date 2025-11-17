@@ -1,24 +1,8 @@
 ```mermaid
 graph TD
-  A[Developer PR] --> B[GitHub Actions]
-  B --> C[Static Checks: tfsec / Checkov / OPA]
-  C --> D[Terraform Plan (Test)]
-  D --> E[Apply (Test)]
-  E --> F[Terraform Plan (Live)]
-  F --> G[Manual Approval]
-  G --> H[Apply (Live)]
-
-  H --> I[AWS Resources: VPC / EC2 / SG / NAT]
-  I --> J[CloudTrail / Config / GuardDuty / SecurityHub]
-  J --> K[SNS Alerts]
-
-  K --> L[EventBridge Rule]
-  L --> M[Lambda Auto-Remediation]
-  M --> I
-
-  subgraph State_Management
-    N[S3 Terraform State]
-    O[DynamoDB State Lock]
-    N --> O
-  end
+    A[VPC 10.0.0.0/16] --> B[Test Subnet 10.0.1.0/24]
+    A --> D[Internet Gateway]
+    B --> C[EC2 Instance<br/>Test Server Ubuntu]
+    D --> E[Internet]
+    C --> E
 ```
